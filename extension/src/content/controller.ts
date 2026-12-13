@@ -92,12 +92,20 @@ export class CompanionController {
     shadow.appendChild(container);
     this.root = createRoot(container);
 
+    // Render immediately so the pet is visible even if background
+    // round-trips or page extraction are slow or fail.
+    this.render();
+
     await this.loadSettings();
     await this.loadManifest();
     await this.loadSession();
 
     this.pageUnderstanding.onChange((page) => this.onPageChange(page));
-    await this.pageUnderstanding.start();
+    try {
+      await this.pageUnderstanding.start();
+    } catch (e) {
+      logger.warn("Page understanding failed to start", { error: e instanceof Error ? e.message : String(e) });
+    }
 
     document.addEventListener("rocket:confirm-request", this.handleConfirmRequest as EventListener);
     document.addEventListener("click", this.handlePageClick, true);
@@ -140,7 +148,10 @@ export class CompanionController {
     try {
       const url = chrome.runtime.getURL("characters/rabbit/manifest.json");
       const res = await fetch(url);
-      if (res.ok) this.manifest = (await res.json()) as CharacterManifest;
+      if (res.ok) {
+        const text = (await res.text()).replace(/^\uFEFF/, "");
+        this.manifest = JSON.parse(text) as CharacterManifest;
+      }
     } catch {
       this.manifest = {
         name: "rabbit",

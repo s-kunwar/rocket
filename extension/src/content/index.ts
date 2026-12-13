@@ -19,6 +19,7 @@ async function initialize(): Promise<void> {
     });
     logger.info("Rocket content script ready");
   } catch (e) {
+    console.error("[Rocket] Content script init failed", e);
     logger.error("Content script init failed", { error: e instanceof Error ? e.message : String(e) });
   }
 }

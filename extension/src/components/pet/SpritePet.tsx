@@ -59,9 +59,17 @@ export function SpritePet({ state, manifest, size = 96, audioLevel = 0, reducedM
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !manifest) return;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    if (!manifest) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = `${size * 0.6}px serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🐰", canvas.width / 2, canvas.height / 2);
+      return;
+    }
 
     const img = new Image();
     const src = chrome.runtime.getURL(`characters/rabbit/rabbit_${state}.png`);
