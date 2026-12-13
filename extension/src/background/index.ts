@@ -110,9 +110,6 @@ chrome.commands.onCommand.addListener(async (command) => {
       await tablet.open({ taskTabId: tab.id });
       tablet.startWatching(tab.id);
       break;
-    case "open-notebook":
-      await tablet.openNotebook();
-      break;
   }
 });
 

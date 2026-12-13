@@ -126,7 +126,6 @@ Layout:
 | Alt+Shift+V | Toggle voice |
 | Alt+Shift+D | Open Dungeon Mode (new tab) |
 | Alt+Shift+T | Open tablet board |
-| Alt+Shift+N | Open notebook |
 
 ## License
 

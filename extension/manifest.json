@@ -69,10 +69,6 @@
     "open-tablet": {
       "suggested_key": { "default": "Alt+Shift+T" },
       "description": "Open drawing tablet"
-    },
-    "open-notebook": {
-      "suggested_key": { "default": "Alt+Shift+N" },
-      "description": "Open notebook mode"
     }
   },
   "web_accessible_resources": [
