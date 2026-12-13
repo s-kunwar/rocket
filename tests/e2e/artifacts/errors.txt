@@ -1,1 +1,0 @@
-[newtab] fatal: no service worker / extension id

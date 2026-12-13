@@ -13,3 +13,6 @@ desktop.ini
 coverage/
 test-results/
 *.tmp
+
+# E2E browser profile artifacts
+tests/e2e/artifacts/
