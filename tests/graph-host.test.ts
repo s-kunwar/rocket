@@ -56,6 +56,17 @@ describe("GraphHost dungeon generation", () => {
     expect(unique.size).toBeGreaterThan(1);
   });
 
+  it("persists dungeons immediately so they survive a worker restart", async () => {
+    const created = await host.generateDungeonFromGoals(["Algebra", "Geometry"]);
+    // Simulate MV3 service-worker restart: brand-new GraphHost, same backing store.
+    const restarted = new GraphHost();
+    await restarted.load();
+    const all = await restarted.getAllDungeons();
+    expect(all.some((d) => d.id === created.id)).toBe(true);
+    const fetched = await restarted.getDungeon(created.id);
+    expect(fetched?.nodes).toHaveLength(2);
+  });
+
   it("exports and imports learner data", async () => {
     await host.generateDungeonFromGoals(["Ancient Rome"]);
     const exported = await host.exportAll();

@@ -16,7 +16,6 @@ export class GraphHost {
   private graph: LearnerState | null = null;
   private dungeons = new Map<string, DungeonMap>();
   private plans = new Map<string, Plan>();
-  private writeTimer: ReturnType<typeof setTimeout> | null = null;
 
   async load(): Promise<void> {
     try {
@@ -151,23 +150,25 @@ export class GraphHost {
   }
 
   async getDungeon(dungeonId: string): Promise<DungeonMap | undefined> {
+    if (!this.graph) await this.load();
     return this.dungeons.get(dungeonId);
   }
 
   async getAllDungeons(): Promise<DungeonMap[]> {
+    if (!this.graph) await this.load();
     return Array.from(this.dungeons.values());
   }
 
   async createDungeon(dungeon: DungeonMap): Promise<void> {
     this.dungeons.set(dungeon.id, dungeon);
-    this.scheduleWrite();
+    await this.flushWrites();
   }
 
   async updateDungeon(dungeonId: string, updates: Partial<DungeonMap>): Promise<void> {
     const d = this.dungeons.get(dungeonId);
     if (d) {
       Object.assign(d, updates, { updatedAt: Date.now() });
-      this.scheduleWrite();
+      await this.flushWrites();
     }
   }
 
@@ -178,7 +179,7 @@ export class GraphHost {
     if (node) {
       Object.assign(node, updates);
       d.updatedAt = Date.now();
-      this.scheduleWrite();
+      await this.flushWrites();
     }
   }
 
@@ -267,18 +268,36 @@ export class GraphHost {
     logger.info("Import completed", { concepts: this.graph.concepts.length, dungeons: this.dungeons.size, plans: this.plans.size });
   }
 
+  // MV3 service workers are ephemeral: Chrome can terminate the worker as
+  // soon as a message handler settles, killing any pending setTimeout.
+  // Persistence must therefore be awaited write-through, never debounced.
+  // scheduleWrite coalesces bursts within the same tick only.
+  private writeInFlight: Promise<void> | null = null;
+
   private scheduleWrite(): void {
-    if (this.writeTimer) clearTimeout(this.writeTimer);
-    this.writeTimer = setTimeout(() => this.flushWrites(), 500);
+    void this.flushWrites();
   }
 
-  private async flushWrites(): Promise<void> {
-    this.writeTimer = null;
-    await Promise.all([
-      this.storage.set(GRAPH_KEY, this.graph),
-      this.storage.set(DUNGEONS_KEY, Object.fromEntries(this.dungeons)),
-      this.storage.set(PLANS_KEY, Object.fromEntries(this.plans)),
-    ]);
+  async flushWrites(): Promise<void> {
+    if (this.writeInFlight) {
+      // A write is already running; chain one more pass after it so the
+      // latest in-memory state is what lands in IndexedDB.
+      try { await this.writeInFlight; } catch { /* previous write error already logged */ }
+    }
+    this.writeInFlight = (async () => {
+      await Promise.all([
+        this.storage.set(GRAPH_KEY, this.graph),
+        this.storage.set(DUNGEONS_KEY, Object.fromEntries(this.dungeons)),
+        this.storage.set(PLANS_KEY, Object.fromEntries(this.plans)),
+      ]);
+    })();
+    try {
+      await this.writeInFlight;
+    } catch (e) {
+      logger.error("Graph write failed", { error: e instanceof Error ? e.message : String(e) });
+    } finally {
+      this.writeInFlight = null;
+    }
   }
 
   onTabClosed(_tabId: number): void {}

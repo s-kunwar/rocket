@@ -78,6 +78,11 @@ chrome.runtime.onStartup.addListener(() => {
   void initialize();
 });
 
+// Last-chance persistence when Chrome suspends the service worker.
+chrome.runtime.onSuspend.addListener(() => {
+  void graph.flushWrites();
+});
+
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!tab?.id) return;
   const selection = (info.selectionText || "").slice(0, 5000);

@@ -168,6 +168,27 @@ consequences. New agents: if you want to reverse one of these, read the
   `ARCHITECTURE.md`/`FEATURES.md`/`server/src/agent/openai.ts` — from the
   Bunny folder, read-only.
 
+## D14. Write-through persistence; never debounce in a service worker
+
+- **Context:** First live Dungeon Mode test: forging a dungeon showed the
+  map, but the next new tab showed the welcome screen again — the dungeon
+  was gone. Root cause: `GraphHost` persisted via a 500ms `setTimeout`
+  debounce. MV3 service workers are ephemeral; Chrome terminates the worker
+  once the message handler settles, killing the pending timer before
+  `flushWrites` ran. The same bug silently dropped graph events, plan
+  saves, and node unlocks.
+- **Decision:** All GraphHost mutations write through to IndexedDB
+  immediately (awaited). `scheduleWrite` coalesces only within the same
+  tick (chained write passes). Dungeon getters lazily `load()` for
+  worker-restart safety. Background also flushes on
+  `chrome.runtime.onSuspend` as a safety net.
+- **Rule for future agents:** never gate persistence (or first paint, D7)
+  on a timer in the service worker. If it must survive, await it before
+  responding.
+- **Regression test:** `graph-host.test.ts` — "persists dungeons
+  immediately so they survive a worker restart" (fresh GraphHost over the
+  same store must see the dungeon with no timer wait).
+
 ## D13. Git workflow
 
 - New repo in the sibling `rocket/` folder; remote

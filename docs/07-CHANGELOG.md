@@ -3,6 +3,24 @@
 Git history for `https://github.com/s-kunwar/rocket.git` (branch `main`),
 newest first. Add an entry here in the same commit that makes the change.
 
+## (this commit) — Fix dungeon persistence: write-through, no debounce
+
+- Live test: forged dungeon vanished by the next new tab (welcome screen
+  again). Root cause: GraphHost persisted through a 500ms `setTimeout`
+  debounce; MV3 service-worker termination killed the timer before the
+  flush. Same bug affected graph events, plans, and node unlocks.
+- Fix: awaited write-through on every mutation, tick-coalesced chained
+  writes, lazy load in dungeon getters, `onSuspend` flush safety net.
+  Regression test added (17 tests total). See Decisions D14.
+
+## 565545c — Add newtab error boundary and defensive dungeon rendering
+
+- Pasted console dump showed a React render crash in the newtab bundle but
+  the copy lost the error-message line. Added an error boundary logging
+  `[Rocket NewTab] Render error: <message>` with a recoverable fallback UI,
+  defensive defaults in `DungeonNodeView`, and shape validation of loaded
+  dungeon records.
+
 ## 1bc41fd — Fix dead UI: render pet immediately, strip manifest BOM
 
 - Content script rendered only after background round-trips + page
