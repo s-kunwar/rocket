@@ -1,9 +1,33 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import type { DungeonMap, DungeonNode, UserSettings, SparringSession } from "@shared/types";
 import { log } from "@shared/logger";
 
 const logger = log("newtab");
+
+class NewTabErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  override state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  override componentDidCatch(error: Error) {
+    console.error("[Rocket NewTab] Render error:", error.message);
+    logger.error("NewTab render crashed", { error: error.message });
+  }
+  override render() {
+    if (this.state.error) {
+      return (
+        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#111827", color: "#f9fafb", fontFamily: "system-ui, sans-serif", padding: 24 }}>
+          <div style={{ maxWidth: 520, textAlign: "center" }}>
+            <div style={{ fontSize: 48 }}>🐰💥</div>
+            <h2>Rocket hit a snag on this page</h2>
+            <p style={{ opacity: 0.8, lineHeight: 1.5 }}>{this.state.error.message}</p>
+            <button onClick={() => this.setState({ error: null })} style={{ padding: "10px 22px", borderRadius: 999, border: "none", background: "#f59e0b", color: "#111", cursor: "pointer", fontWeight: 700 }}>Try again</button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const NODE_COLORS: Record<DungeonNode["type"], string> = {
   review: "#4ade80",
@@ -37,6 +61,8 @@ function DungeonNodeView({ node, isCurrent, onClick }: { node: DungeonNode; isCu
   const [hover, setHover] = useState(false);
   const locked = node.status === "locked";
   const due = node.spacedRepetitionDue && node.spacedRepetitionDue < Date.now();
+  const bestScore = node.bestScore ?? 0;
+  const threshold = node.masteryThreshold ?? 0.8;
   return (
     <div
       onClick={locked ? undefined : onClick}
@@ -50,8 +76,8 @@ function DungeonNodeView({ node, isCurrent, onClick }: { node: DungeonNode; isCu
         width: 170,
         padding: "10px 12px",
         borderRadius: 14,
-        background: STATUS_COLORS[node.status],
-        border: `3px solid ${NODE_COLORS[node.type]}`,
+        background: STATUS_COLORS[node.status] ?? "#6b7280",
+        border: `3px solid ${NODE_COLORS[node.type] ?? "#9ca3af"}`,
         color: "#fff",
         cursor: locked ? "not-allowed" : "pointer",
         opacity: locked ? 0.55 : 1,
@@ -63,14 +89,14 @@ function DungeonNodeView({ node, isCurrent, onClick }: { node: DungeonNode; isCu
     >
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
         <span>{locked ? "🔒" : typeIcon(node.type)}</span>
-        <span>{stars(node.difficulty)}</span>
+        <span>{stars(node.difficulty ?? 1)}</span>
       </div>
       <div style={{ fontWeight: 700, fontSize: 14, margin: "4px 0", textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>{node.title}</div>
       <div style={{ height: 6, background: "rgba(255,255,255,0.35)", borderRadius: 999, overflow: "hidden" }}>
-        <div style={{ height: "100%", width: `${Math.min(100, (node.bestScore / Math.max(0.01, node.masteryThreshold)) * 100)}%`, background: "#fff" }} />
+        <div style={{ height: "100%", width: `${Math.min(100, (bestScore / Math.max(0.01, threshold)) * 100)}%`, background: "#fff" }} />
       </div>
       <div style={{ fontSize: 11, marginTop: 4, opacity: 0.9 }}>
-        {Math.round(node.bestScore * 100)}% mastered
+        {Math.round(bestScore * 100)}% mastered
         {due && !locked ? " · 🔄 review due" : ""}
       </div>
     </div>
@@ -180,7 +206,11 @@ function NewTabApp() {
         chrome.runtime.sendMessage({ type: "dungeon.get", payload: {} }),
         chrome.runtime.sendMessage({ type: "settings.get" }),
       ]);
-      if (d?.data) setDungeon(d.data as DungeonMap);
+      if (d?.data) {
+        const raw = d.data as DungeonMap;
+        // Guard against legacy/malformed records crashing the map render.
+        setDungeon({ ...raw, nodes: Array.isArray(raw.nodes) ? raw.nodes : [], connections: Array.isArray(raw.connections) ? raw.connections : [] });
+      }
       if (s?.data) setSettings(s.data as UserSettings);
     } catch (e) {
       logger.warn("Newtab load failed", { error: e instanceof Error ? e.message : String(e) });
@@ -337,4 +367,8 @@ function NewTabApp() {
 }
 
 const container = document.getElementById("root");
-if (container) createRoot(container).render(<NewTabApp />);
+if (container) createRoot(container).render(
+  <NewTabErrorBoundary>
+    <NewTabApp />
+  </NewTabErrorBoundary>
+);
