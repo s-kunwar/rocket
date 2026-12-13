@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "Rocket",
+  "version": "0.1.0",
+  "description": "A learning companion that lives in your browser. Dungeon Mode turns every new tab into a spaced-repetition adventure.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "debugger",
+    "offscreen",
+    "contextMenus",
+    "topSites",
+    "favicon",
+    "system.display",
+    "idle"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Rocket",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "onboarding.html",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-companion": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Open or close the companion panel"
+    },
+    "toggle-voice": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Start or stop voice mode"
+    },
+    "open-dungeon": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Open Dungeon Mode"
+    },
+    "open-tablet": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Open drawing tablet"
+    },
+    "open-notebook": {
+      "suggested_key": { "default": "Alt+Shift+N" },
+      "description": "Open notebook mode"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "characters/*",
+        "ui/*",
+        "fonts/*",
+        "icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self' blob:"
+  }
+}

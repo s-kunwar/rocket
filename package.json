@@ -1,0 +1,29 @@
+{
+  "name": "rocket",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rocket: Bunny's successor - Chrome MV3 extension, all-in-extension providers, Dungeon Mode",
+  "type": "module",
+  "scripts": {
+    "dev": "node extension/build.mjs --watch",
+    "build": "node extension/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.0",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

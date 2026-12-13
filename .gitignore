@@ -1,0 +1,15 @@
+node_modules/
+extension/dist/
+*.tsbuildinfo
+.env
+.env.local
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+coverage/
+test-results/
+*.tmp

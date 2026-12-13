@@ -1,0 +1,268 @@
+﻿{
+    "frameHeight":  128,
+    "states":  [
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "aha",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "celebrate",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "confused",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "dive",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "dragged",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "from_confused",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "from_listening",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "from_sleepy",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "hole_only",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "hole_open",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "hole_wait",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "hop",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "idle",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "idle_flick",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "idle_tap",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "idle_watch",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "land",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "listening",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "overlay_blink",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "overlay_mouth",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "panic",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "settle",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "sleepy",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "thinking",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "to_confused",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "to_listening",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "to_sleepy",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "to_thinking",
+                       "transitions":  [
+
+                                       ]
+                   },
+                   {
+                       "frames":  1,
+                       "loop":  true,
+                       "frameDuration":  150,
+                       "name":  "wave",
+                       "transitions":  [
+
+                                       ]
+                   }
+               ],
+    "name":  "rabbit",
+    "frameWidth":  128
+}
