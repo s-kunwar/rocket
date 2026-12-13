@@ -207,7 +207,7 @@ export class GraphHost {
         attempts: 0,
         bestScore: 0,
         masteryThreshold: 0.8,
-        spacedRepetitionDue: now + i * 24 * 60 * 60 * 1000,
+        spacedRepetitionDue: now + (i + 1) * 24 * 60 * 60 * 1000,
         x: 80 + (i % 4) * 220,
         y: 80 + Math.floor(i / 4) * 180,
       };

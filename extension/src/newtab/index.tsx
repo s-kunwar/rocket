@@ -359,8 +359,13 @@ function NewTabApp() {
         <SparringPanel node={sparringNode} onClose={() => setSparringNode(null)} onComplete={(score) => void completeNode(sparringNode, score)} />
       )}
 
-      <footer style={{ position: "absolute", bottom: 12, left: 0, right: 0, textAlign: "center", fontSize: 12, opacity: 0.75, zIndex: 5 }}>
-        <kbd>Alt+Shift+P</kbd> Panel · <kbd>Alt+Shift+V</kbd> Voice · <kbd>Alt+Shift+D</kbd> Dungeon · <kbd>Alt+Shift+T</kbd> Tablet
+      <footer style={{ position: "absolute", bottom: 12, left: 0, right: 0, textAlign: "center", fontSize: 12, opacity: 0.85, zIndex: 5, textShadow: "0 1px 4px rgba(0,0,0,0.6)" }}>
+        <span style={{ display: "inline-flex", gap: 14, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
+          <span><kbd style={{ background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.35)", borderRadius: 4, padding: "1px 6px", fontFamily: "inherit" }}>Alt+Shift+P</kbd> Panel</span>
+          <span><kbd style={{ background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.35)", borderRadius: 4, padding: "1px 6px", fontFamily: "inherit" }}>Alt+Shift+V</kbd> Voice</span>
+          <span><kbd style={{ background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.35)", borderRadius: 4, padding: "1px 6px", fontFamily: "inherit" }}>Alt+Shift+D</kbd> Dungeon</span>
+          <span><kbd style={{ background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.35)", borderRadius: 4, padding: "1px 6px", fontFamily: "inherit" }}>Alt+Shift+T</kbd> Tablet</span>
+        </span>
       </footer>
     </div>
   );
