@@ -127,6 +127,19 @@ Layout:
 | Alt+Shift+D | Open Dungeon Mode (new tab) |
 | Alt+Shift+T | Open tablet board |
 
+## Documentation
+
+Full developer documentation lives in [`docs/`](./docs/):
+
+- [00-START-HERE.md](./docs/00-START-HERE.md) — handoff guide for any agent/developer picking up the project
+- [01-ARCHITECTURE.md](./docs/01-ARCHITECTURE.md) — system design, contexts, message catalog, build pipeline
+- [02-FEATURES.md](./docs/02-FEATURES.md) — every feature, page by page
+- [03-DECISIONS.md](./docs/03-DECISIONS.md) — why the stack is what it is (and what was rejected)
+- [04-DATA-MODEL.md](./docs/04-DATA-MODEL.md) — types, storage keys, learner graph, dungeons, export format
+- [05-PROVIDERS.md](./docs/05-PROVIDERS.md) — provider contracts and the rate-limit coordinator policy
+- [06-DEVELOPMENT.md](./docs/06-DEVELOPMENT.md) — setup, build/test, debugging, known gaps
+- [07-CHANGELOG.md](./docs/07-CHANGELOG.md) — milestone history
+
 ## License
 
 MIT
