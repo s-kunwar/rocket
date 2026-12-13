@@ -226,7 +226,14 @@ function NewTabApp() {
     const next = finalNodes.find((n) => n.status === "available");
     const updated: DungeonMap = { ...dungeon, nodes: finalNodes, currentNodeId: next?.id, updatedAt: Date.now() };
     setDungeon(updated);
-    await chrome.runtime.sendMessage({ type: "dungeon.updateNode", payload: { dungeonId: dungeon.id, nodeId: node.id, updates: { attempts: node.attempts + 1, bestScore: Math.max(node.bestScore, normalized), status: mastered ? "mastered" : "completed", lastAttempt: Date.now(), spacedRepetitionDue: Date.now() + (mastered ? 21 : 3) * 24 * 60 * 60 * 1000 } } });
+    // Persist every changed node (completion + unlocks), not just the battled one,
+    // otherwise unlocked nodes revert to locked on reload.
+    for (const n of finalNodes) {
+      const orig = dungeon.nodes.find((o) => o.id === n.id);
+      if (!orig || orig.status !== n.status || orig.attempts !== n.attempts || orig.bestScore !== n.bestScore) {
+        await chrome.runtime.sendMessage({ type: "dungeon.updateNode", payload: { dungeonId: dungeon.id, nodeId: n.id, updates: { attempts: n.attempts, bestScore: n.bestScore, status: n.status, lastAttempt: n.lastAttempt, spacedRepetitionDue: n.spacedRepetitionDue } } });
+      }
+    }
     await chrome.runtime.sendMessage({ type: "graph.recordEvent", payload: { event: { type: mastered ? "step_completed" : "step_failed", stepId: node.id, timestamp: Date.now(), details: { conceptId: node.conceptId, evidence: `Sparring score ${score}` } } } });
     setSparringNode(null);
   }
@@ -323,7 +330,7 @@ function NewTabApp() {
       )}
 
       <footer style={{ position: "absolute", bottom: 12, left: 0, right: 0, textAlign: "center", fontSize: 12, opacity: 0.75, zIndex: 5 }}>
-        <kbd>Alt+Shift+P</kbd> Panel · <kbd>Alt+Shift+V</kbd> Voice · <kbd>Alt+Shift+D</kbd> Dungeon · <kbd>Alt+Shift+T</kbd> Tablet · <kbd>Alt+Shift+N</kbd> Notebook
+        <kbd>Alt+Shift+P</kbd> Panel · <kbd>Alt+Shift+V</kbd> Voice · <kbd>Alt+Shift+D</kbd> Dungeon · <kbd>Alt+Shift+T</kbd> Tablet
       </footer>
     </div>
   );
